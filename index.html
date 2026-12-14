@@ -2470,6 +2470,47 @@ body > header::after{left:0;right:0;bottom:0;width:100%;height:32px;background-i
 #progressScreen .awl-mixup-rail{height:6px;}
 #progressScreen .awl-mixup-fill{min-width:0;}
 </style>
+<style>
+/* Shared Latin labels inside Visual Fidel instructional tiles. */
+#vtContent .vt-latin-label{display:block;font-family:inherit;font-size:13px;line-height:1.35;font-weight:600;color:#536b78;text-align:center;margin:1px 0 3px;letter-spacing:0;text-transform:none}
+#vtContent .vt-latin-unavailable{color:#687985;font-weight:400}
+#vtContent .vt-family-cell .vt-latin-label{font-size:12px}
+#vtContent .vt-prediction>.vt-latin-label{margin-bottom:8px}
+#rcFeedback .rc-practice-latin{font-size:13px;font-weight:600;margin-top:6px}
+</style>
+<style id="awl-chronological-progress-charts">
+/* My Progress only. Compatibility nodes remain hidden for existing learning flow updates. */
+#progressScreen :is(.awl-progress-intro,.polished-path-progress,.awl-outcome-kpis,.polished-review-link,#progressRecognitionMapMount,#progressRecognitionHistory>summary,#progressWordRecallDetail,#progressSentenceHistory,#progressSpellingHistory,#progressLessonCompletion,#progressNextButton,#rcTrackSummary,#rcTrackBars,#rcHistoryCount,#rcTrackTitle,.awl-graphic-heading,.awl-outcome-heading .learning-eyebrow,#awlHeatmapFold,#awlAssessmentReview){display:none!important}
+#progressScreen .awl-outcome-section{min-width:0;padding:20px;margin-bottom:16px}
+#progressScreen .awl-outcome-heading{margin:0 0 8px}
+#progressScreen .awl-outcome-heading h3{margin:0;font-size:21px;color:#173b59}
+#progressScreen #progressRecognitionHistory{margin:0;padding:0;border:0;background:none;box-shadow:none}
+#progressScreen #progressRecognitionHistory .awl-rec-overview-grid{display:block;margin:0;padding:0}
+#progressScreen #progressRecognitionHistory .awl-recognition-results{border:0;padding:0;margin:0;box-shadow:none;background:none}
+#progressScreen #progressRecognitionHistory .awl-recognition-results .lp-section-heading{display:none!important}
+#progressScreen .awl-outcome-chart{border:0;background:none;padding:0;margin:0;box-shadow:none;min-width:0}
+#progressScreen :is(#rcHistoryChart,#wordScoreChart){width:100%;min-width:0;max-width:100%;margin:0;overflow:visible}
+#progressScreen .awl-rec-mistakes{margin:0 0 16px;padding:20px;min-width:0;border:1px solid #dce5ea;border-radius:16px;background:#fff;box-shadow:none}
+#progressScreen .awl-attempt-shell{display:flex;align-items:flex-start;min-width:0;padding:22px 0 4px;gap:8px}
+#progressScreen .awl-attempt-axis{height:152px;width:39px;flex:0 0 39px;position:relative;color:#53677b;font-size:11px;font-variant-numeric:tabular-nums}
+#progressScreen .awl-attempt-axis span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+#progressScreen .awl-attempt-scroll{overflow-x:auto;overflow-y:hidden;min-width:0;flex:1;scrollbar-width:thin;padding:22px 0 5px;margin-top:-22px;overscroll-behavior-x:contain}
+#progressScreen .awl-attempt-plot{display:grid;grid-template-columns:repeat(var(--attempt-count),minmax(56px,1fr));min-width:100%;width:max(100%,calc(var(--attempt-count)*56px));height:181px;background:repeating-linear-gradient(to bottom,#e5ebf1 0 1px,transparent 1px 38px);background-size:100% 153px;background-repeat:no-repeat;align-items:start}
+#progressScreen button.awl-attempt-column{border:0;box-shadow:none;min-width:0;width:100%;min-height:0;padding:0 5px;margin:0;display:flex;flex-direction:column;align-items:center;background:transparent;color:#344b62;font-family:inherit;cursor:pointer;border-radius:4px;transform:none;line-height:1.2}
+#progressScreen button.awl-attempt-column:hover{background:#eef4f933;transform:none}
+#progressScreen button.awl-attempt-column:focus-visible{outline:2px solid #1e6b8b;outline-offset:-2px}
+#progressScreen .awl-attempt-field{height:152px;width:100%;position:relative;display:block;max-width:40px}
+#progressScreen .awl-attempt-fill{position:absolute;bottom:0;left:0;right:0;height:var(--attempt-score);background:var(--attempt-color);border-radius:5px 5px 0 0}
+#progressScreen .awl-attempt-score{position:absolute;bottom:calc(var(--attempt-score) + 4px);left:50%;transform:translateX(-50%);font-size:12px;font-weight:750;white-space:nowrap;color:var(--attempt-color);font-variant-numeric:tabular-nums}
+#progressScreen .awl-attempt-label{display:block;font-size:12px;font-weight:700;line-height:22px;margin-top:4px;color:#3b536c;white-space:nowrap}
+#progressScreen .awl-attempt-legend{display:flex;flex-wrap:wrap;gap:8px 15px;justify-content:center;margin:7px 0 0;color:#40566c;font-size:12px}
+#progressScreen .awl-attempt-legend span{display:inline-flex;align-items:center;gap:5px}
+#progressScreen .awl-attempt-legend i{display:block;width:10px;height:10px;border-radius:3px;flex:none}
+#progressScreen .awl-attempt-detail{font-size:12px;color:#354f66;background:#f2f6fa;padding:7px 10px;border-radius:6px;margin-top:9px;overflow-wrap:anywhere}
+#progressScreen .awl-attempt-detail[hidden]{display:none!important}
+#progressScreen .awl-attempt-empty{color:#62778c;font-size:14px;margin:15px 0}
+@media(max-width:760px){#progressScreen :is(.awl-outcome-section,.awl-rec-mistakes){padding:13px}#progressScreen .awl-attempt-legend{gap:7px 10px;font-size:11px}#progressScreen .awl-attempt-axis{width:33px;flex-basis:33px;font-size:10px}}
+</style>
 </head>
 <body>
 <noscript>
@@ -2855,7 +2896,7 @@ body > header::after{left:0;right:0;bottom:0;width:100%;height:32px;background-i
 
           <div class="polished-path-progress"><div class="row spread"><strong>Learning pathway</strong><span id="polishedProgressPathCount">0/7 completed</span></div><div class="polished-progress-track"><div id="polishedProgressPathBar"></div></div><p id="polishedProgressRetention" class="lp-mini-help">0/2 retention checks completed</p></div>
       <section class="awl-outcome-section" id="progressRecognitionSection" aria-labelledby="progressRecognitionTitle">
-            <div class="awl-outcome-heading"><div><span class="learning-eyebrow">Character recognition</span><h3 id="progressRecognitionTitle">Recognition</h3></div></div>
+            <div class="awl-outcome-heading"><div><span class="learning-eyebrow">Character recognition</span><h3 id="progressRecognitionTitle">Recognition Progress</h3></div></div>
             <div class="awl-outcome-kpis" aria-label="Recognition assessment results">
               <div class="awl-outcome-stat"><strong id="progressRecognitionBaseline">—</strong><span>Baseline</span></div>
               <div class="awl-outcome-stat"><strong id="progressRecognitionMastery">—</strong><span>Mastery</span></div>
@@ -2875,17 +2916,13 @@ body > header::after{left:0;right:0;bottom:0;width:100%;height:32px;background-i
 <p class="awl-track-note">Complete an assessment to see your progress.</p>
 </div>
 </section>
-<section class="panel awl-rec-mistakes">
-<div class="lp-section-heading"><h3>Common mix-ups</h3><span hidden="" id="rcConfusionCount"></span></div>
-<div class="awl-rec-top" id="rcConfusionTop" role="list">No mix-ups yet.</div>
-<div aria-hidden="true" hidden="" id="rcConfusionList"></div>
-</section>
+
 </div>
 </details>
           </section>
 
           <section class="awl-outcome-section" id="progressWritingSection" aria-labelledby="progressWritingTitle">
-            <div class="awl-outcome-heading"><div><span class="learning-eyebrow">Independent word recall</span><h3 id="progressWritingTitle">Word Recall</h3></div></div>
+            <div class="awl-outcome-heading"><div><span class="learning-eyebrow">Independent word recall</span><h3 id="progressWritingTitle">Writing Progress</h3></div></div>
             <div class="awl-outcome-kpis" aria-label="Writing results">
               <div class="awl-outcome-stat"><strong id="progressWritingBaseline">—</strong><span>Baseline</span></div>
               <div class="awl-outcome-stat"><strong id="progressWritingMastery">—</strong><span>Mastery</span></div>
@@ -2921,7 +2958,12 @@ body > header::after{left:0;right:0;bottom:0;width:100%;height:32px;background-i
             </details>
           </section>
 
-          <details class="awl-progress-fold awl-lesson-summary" id="progressLessonCompletion" hidden>
+          <section class="panel awl-rec-mistakes">
+<div class="lp-section-heading"><h3>Common mix-ups</h3><span hidden="" id="rcConfusionCount"></span></div>
+<div class="awl-rec-top" id="rcConfusionTop" role="list">No mix-ups yet.</div>
+<div aria-hidden="true" hidden="" id="rcConfusionList"></div>
+</section>
+<details class="awl-progress-fold awl-lesson-summary" id="progressLessonCompletion" hidden>
             <summary>Guided lesson completion <span class="awl-lesson-inline" id="progressCompleted">0 / 7</span></summary>
             <p class="awl-progress-note">Lesson completion supports learning; assessment results are shown above.</p>
             <div class="awl-progress-mini-metrics"><span>Guided accuracy <strong id="progressRecall">—</strong></span><span>Hints used <strong id="progressHints">0</strong></span></div>
@@ -4272,7 +4314,7 @@ $('spellAnswer').addEventListener('input',()=>{
 $('spellNext').addEventListener('click',()=>{
  if(!spellingSolved||spellingDone)return;
  if(spellingIndex===spellingQuestions.length-1){spellingDone=true;renderSpelling();
-  try{const history=JSON.parse(localStorage.getItem('awlSpellingHistory')||'[]');history.push({date:new Date().toISOString(),correct:spellingScore,total:spellingQuestions.length,questionModes:[...spellingMethods],inputMethods:[...new Set(spellingMethods)]});localStorage.setItem('awlSpellingHistory',JSON.stringify(history.slice(-25)));}catch(e){}
+  try{const history=JSON.parse(localStorage.getItem('awlSpellingHistory')||'[]');history.push({date:new Date().toISOString(),correct:spellingScore,total:spellingQuestions.length,questionModes:[...spellingMethods],inputMethods:[...new Set(spellingMethods)]});localStorage.setItem('awlSpellingHistory',JSON.stringify(history));}catch(e){}
   return;
  }
  spellingIndex++;spellingSolved=false;spellingTries=0;spellingQuestionUsedModes=new Set();$('spellAnswer').value='';$('spellLatin').value='';
@@ -4764,7 +4806,6 @@ function awlChoicePreview(group,format,options={}){
         wordHelp.textContent='Complete one word recall session to unlock Writing Mastery.';
       }
     }
-    document.querySelectorAll('.learning-nav [data-learning-route="tools"]').forEach(btn=>markPrerequisiteLock(btn,formalPending()?'Finish your saved assessment first':''));
     const link=el('awlOpenPathNav');
     link.classList.toggle('selected',active);
     link.setAttribute('aria-current',active?'page':'false');
@@ -4792,9 +4833,7 @@ function awlChoicePreview(group,format,options={}){
   el('homeQuickReview').addEventListener('click',()=>startQuickReview());
   el('rcStartQuickReview').addEventListener('click',()=>startQuickReview());
 
-  function formalPending(){const d=recognitionDraft();return !!(d&&['baseline','mastery','mastery-repeat','delayed','transfer','final'].includes(d.kind))||!!(getSavedWordDraft()&&getSavedWordDraft().kind!=='practice');}
   function openRoute(route,scroll=true){
-    if(route==='tools'&&formalPending())return false;
     if(route!==activeRoute){window.AWLRecognitionLab?.getSession?.()&& !['recognition','practice'].includes(route)&&window.AWLRecognitionLab.pause();if(assessment&&route!=='write'){saveWordDraft();assessment=null;el('assessmentWorkspace').classList.add('lp-hidden');}}
     // Infer the matching step if an older in-page control opens an activity directly.
     const targetStep=PATH_STAGE_DETAILS[activePathStage-1];
@@ -5260,7 +5299,7 @@ function awlChoicePreview(group,format,options={}){
     }
     s.phase='done';
     const results={date:new Date().toISOString(),id:s.lesson.id,title:s.lesson.title,bankVersion:s.lesson.bankVersion||1,practicedItems:s.lesson.bankVersion===2?s.lesson.items.map(bankItemId):null,correct:s.score,total:s.attempted,hints:s.hints,seconds:Math.round(s.seconds),review:s.review,reviewKind:s.smartReview?'spaced-recall':null,reviewResults:s.reviewResults,missed:s.errors,recognition:s.recognition?{...s.recognition}:null,inputRecords:s.inputRecords,inputMethods:[...new Set(s.inputRecords.map(r=>r.method))]};
-    data.sessions.push(results);data.sessions=data.sessions.slice(-80);
+    data.sessions.push(results);
     if(!s.review&&!data.completed[s.lesson.id])data.completed[s.lesson.id]=results;
     persist();renderCatalog();drawLesson();
   }
@@ -5392,7 +5431,7 @@ function awlChoicePreview(group,format,options={}){
     const text=el('composition').value.trim();if(!text)return;
     const checks=[...el('writingChecks').querySelectorAll('li')];const passed=checks.filter(x=>x.classList.contains('pass')).length;
     data.writing.push({date:new Date().toISOString(),task:el('sentenceTask').value,words:countWords(text),passed,total:3,assisted:null,inputMethod:'fidel-or-device'});
-    data.writing=data.writing.slice(-80);persist();
+    persist();
   });
   // Tool use is informative, not an audited assessment of assistance.
   el('wordLookupSection').addEventListener('click',ev=>{if(ev.target.closest('.suggestion-card')){data.lookups++;persist();}});
@@ -5731,34 +5770,54 @@ function awlChoicePreview(group,format,options={}){
     }
     host.append(legend);
   }
-  function renderProgressWordChart(attempts){
-    const host=el('wordScoreChart');if(!host)return;
-    const rows=attempts.filter(a=>a && a.total>0 && Number.isFinite(Number(a.correct)) && a.date && !Number.isNaN(Date.parse(a.date)));
-    if(!rows.length){awlChartEmpty(host,'Complete a word-writing check to see your scores.');return;}
+  const progressKinds={baseline:{name:'Baseline',short:'B',color:'#2563eb'},practice:{name:'Practice',short:'P',color:'#bd7412'},mastery:{name:'Mastery',short:'M',color:'#059669'},retention:{name:'Retention',short:'R',color:'#8055ce'}};
+  function renderAttemptChart(host,attempts,track){
+    if(!host)return;
+    const rows=attempts.filter(a=>a&&progressKinds[a.category]&&a.date&&Number.isFinite(Date.parse(a.date))&&Number.isFinite(Number(a.correct))&&Number.isFinite(Number(a.total))&&Number(a.total)>0&&Number(a.correct)>=0&&Number(a.correct)<=Number(a.total)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+    const signature=JSON.stringify(rows.map(a=>[a.category,a.date,a.correct,a.total,a.audioUsed]));
+    if(host._awlChartSignature===signature)return;
+    const previousScroll=host.querySelector('.awl-attempt-scroll');
+    const scrollLeft=previousScroll?.scrollLeft||0;
+    const atEnd=previousScroll?previousScroll.scrollLeft+previousScroll.clientWidth>=previousScroll.scrollWidth-4:true;
+    host._awlChartSignature=signature;
     host.replaceChildren();
-    const kinds={baseline:['Baseline','#316de4'],practice:['Practice','#ec9b31'],final:['Mastery','#13a584'],delayed:['Retention','#8b5cf6']};
-    const W=(window.matchMedia && window.matchMedia('(max-width:760px)').matches)?Math.max(290,rows.length*82+52):Math.max(500,rows.length*98+85),H=265;
-    const svg=awlChartNode('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Word-writing assessment scores by date'},host);
-    const plotLeft=39, plotRight=W-18, top=26, baseY=193, plotH=baseY-top;
-    const pct=x=>Math.round(Math.max(0,Math.min(100,100*Number(x.correct)/Number(x.total))));
-    for(const v of [0,50,100]){
-      const yy=baseY-plotH*v/100;
-      awlChartNode('line',{x1:plotLeft,y1:yy,x2:plotRight,y2:yy,stroke:'#e4ecf5','stroke-dasharray':'4 5'},svg);
-      awlChartNode('text',{x:2,y:yy+4,fill:'#718299','font-size':11},svg,v+'%');
-    }
-    rows.forEach((a,i)=>{
-      const [kind,color]=kinds[a.kind]||['Check','#71849c'];
-      const x=plotLeft+20+i*(plotRight-plotLeft-40)/rows.length;
-      const bw=Math.max(25,Math.min(50,(plotRight-plotLeft-40)/rows.length-20));
-      const percent=pct(a),bh=plotH*percent/100, yy=baseY-bh;
-      const bg=awlChartNode('rect',{x,y:top,width:bw,height:plotH,rx:8,fill:'#edf3f9'},svg);
-      const bar=awlChartNode('rect',{x,y:yy,width:bw,height:Math.max(0,bh),rx:8,fill:color},svg);
-      const tooltip=awlChartNode('title',{},bar);tooltip.textContent=`${new Date(a.date).toLocaleDateString()} · ${kind} · ${percent}% (${a.correct}/${a.total})`;
-      awlChartNode('text',{x:x+bw/2,y:Math.max(16,yy-7),'text-anchor':'middle','font-size':13,'font-weight':750,fill:color},svg,percent+'%');
-      awlChartNode('text',{x:x+bw/2,y:218,'text-anchor':'middle','font-size':11,'font-weight':650,fill:'#3b536c'},svg,kind);
-      awlChartNode('text',{x:x+bw/2,y:236,'text-anchor':'middle','font-size':10,fill:'#73849a'},svg,new Date(a.date).toLocaleDateString(undefined,{month:'numeric',day:'numeric'}));
+    if(!rows.length){const p=document.createElement('p');p.className='awl-attempt-empty';p.textContent='No completed attempts yet.';host.append(p);return;}
+    const create=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+    const shell=create('div','awl-attempt-shell');
+    const axis=create('div','awl-attempt-axis');axis.setAttribute('aria-hidden','true');
+    for(const n of [100,75,50,25,0]){const mark=create('span','',n+'%');mark.style.top=(100-n)+'%';axis.append(mark);}
+    const scroll=create('div','awl-attempt-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label',track+' score chart, scroll horizontally for more attempts');
+    const plot=create('div','awl-attempt-plot');plot.style.setProperty('--attempt-count',String(rows.length));
+    const counters={baseline:0,practice:0,mastery:0,retention:0};
+    const detail=create('div','awl-attempt-detail');detail.setAttribute('aria-live','polite');
+    detail.hidden=true;
+    let pinned=null;
+    const show=(btn,text)=>{detail.textContent=text;detail.hidden=false;};
+    const clear=()=>{if(!pinned){detail.hidden=true;detail.textContent='';}};
+    rows.forEach(a=>{
+      const k=progressKinds[a.category],num=++counters[a.category];
+      const percent=Math.round(100*Number(a.correct)/Number(a.total));
+      const date=new Date(a.date).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      const tip=`${k.name} ${num} · ${date} · ${percent}% (${a.correct}/${a.total} correct)${a.audioUsed?' · Audio used':''}`;
+      const btn=create('button','awl-attempt-column');btn.type='button';btn.style.setProperty('--attempt-color',k.color);btn.style.setProperty('--attempt-score',percent+'%');btn.dataset.category=a.category;btn.dataset.score=String(percent);btn.dataset.date=a.date;btn.setAttribute('aria-label',tip);btn.title=tip;
+      const field=create('span','awl-attempt-field');const fill=create('span','awl-attempt-fill');const score=create('span','awl-attempt-score',percent+'%');field.append(fill,score);
+      const label=create('span','awl-attempt-label',k.short+num);btn.append(field,label);
+      btn.addEventListener('pointerenter',()=>{if(!pinned)show(btn,tip);});btn.addEventListener('pointerleave',clear);
+      btn.addEventListener('focus',()=>{if(!pinned)show(btn,tip);});btn.addEventListener('blur',clear);
+      btn.addEventListener('click',()=>{if(pinned===btn){pinned=null;btn.setAttribute('aria-pressed','false');clear();}else{pinned?.setAttribute('aria-pressed','false');pinned=btn;btn.setAttribute('aria-pressed','true');show(btn,tip);}});
+      btn.setAttribute('aria-pressed','false');plot.append(btn);
     });
-    awlChartLegend(host,[['Baseline','#316de4'],['Mastery','#13a584'],['Retention','#8b5cf6']]);
+    scroll.append(plot);shell.append(axis,scroll);host.append(shell);
+    const legend=create('div','awl-attempt-legend');
+    for(const k of Object.values(progressKinds)){const item=create('span','');const dot=create('i','');dot.style.backgroundColor=k.color;item.append(dot,document.createTextNode(k.name));legend.append(item);}
+    host.append(legend,detail);
+    // Preserve position across background refreshes. Initial view begins with the baseline.
+    if(previousScroll)requestAnimationFrame(()=>{scroll.scrollLeft=atEnd?scroll.scrollWidth:scrollLeft;});
+  }
+  window.AWLRenderAttemptChart=renderAttemptChart;
+  function renderProgressWordChart(attempts){
+    const kinds={baseline:'baseline',practice:'practice',final:'mastery',delayed:'retention'};
+    renderAttemptChart(el('wordScoreChart'),attempts.map(a=>({category:kinds[a.kind],date:a.date,correct:a.correct,total:a.total,audioUsed:a.audioUsed})),'Writing');
   }
   function renderProgressLessonChart(sessions){
     const host=el('lessonAccuracyChart');if(!host)return;
@@ -5787,41 +5846,8 @@ function awlChoicePreview(group,format,options={}){
   }
 
   function renderWritingTracking(){
-    const base=assessmentRecords('baseline'),mastery=assessmentRecords('final'),practice=assessmentRecords('practice'),retention=assessmentRecords('delayed');
-    const attempts=[...base,...mastery,...practice,...retention].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
-    renderProgressWordChart([base[0],mastery[0],retention[0]].filter(Boolean).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)));
-    const summary=el('wordTrackSummary');summary.replaceChildren();
-    const cards=[['Original baseline',base[0]?pct(base[0].correct,base[0].total):'—'],
-      ['First mastery',mastery[0]?pct(mastery[0].correct,mastery[0].total):'—'],
-      ['Word retention',retention[0]?pct(retention[0].correct,retention[0].total):'—'],
-      ['Practice sessions',String(practice.length)],
-      ['First-try practice accuracy',practice.length?pct(practice.reduce((n,x)=>n+x.correct,0),practice.reduce((n,x)=>n+x.total,0)):'—'],
-      ['Unassisted first tries',practice.length?pct(practice.reduce((n,x)=>n+(x.independentFirstCorrect??x.correct),0),practice.reduce((n,x)=>n+x.total,0)):'—'],
-      ['Mastery repeats',String(mastery.filter(x=>x.isRetake).length)]];
-    for(const [title,value] of cards){const card=document.createElement('div');card.className='awl-metric';const label=document.createElement('span');label.textContent=title;const strong=document.createElement('strong');strong.textContent=value;card.append(label,strong);summary.append(card);}
-    const bars=el('wordTrackBars');bars.replaceChildren();
-    const rows=[];let oldNum=0,mNum=0,pNum=0;
-    for(const a of attempts){
-      const name=a.kind==='baseline'?(a.isRetake?'Earlier baseline retake (practice) '+(++oldNum):'Original baseline'):
-        a.kind==='final'?(a.isRetake?'Mastery repeat '+(++mNum):'First mastery check'):a.kind==='delayed'?'Word retention check':'Practice assessment '+(++pNum);
-      const rate=Math.round(a.correct/a.total*100);
-      const row=document.createElement('div');row.className='awl-track-row';
-      const label=document.createElement('span');label.className='awl-track-label';label.textContent=a.audioUsed?name+' · with audio':name;
-      const rail=document.createElement('div');rail.className='awl-track-rail';rail.setAttribute('aria-label',`${name}: ${rate}%`);
-      const fill=document.createElement('div');fill.className='awl-track-fill';fill.style.width=rate+'%';rail.append(fill);
-      const amount=document.createElement('strong');amount.textContent=rate+'%';row.append(label,rail,amount);bars.append(row);
-      rows.push([dateOnly(a.date),a.audioUsed?name+' · with audio':name,`${a.correct}/${a.total}`,String(a.missed?.length??'—')]);
-    }
-    wordTable(el('wordAssessmentHistory'),['Date','Check','Score','Missed'],rows);
-    const trend=el('wordItemTrend');trend.replaceChildren();
-    if(!base.length)return;
-    const description=document.createElement('p');description.className='awl-track-note';
-    description.textContent='Words missed on your original baseline are practice targets below. Baseline and mastery use different words, so individual-word scores are not directly paired.';
-    trend.append(description);
-    const missed=(base[0].missed||[]).map(x=>[x.cue,x.answer||'—','Needs practice']);
-    const host=document.createElement('div');trend.append(host);
-    if(missed.length)wordTable(host,['Baseline word','Your answer','Next step'],missed);
-    else {const p=document.createElement('p');p.className='awl-track-note';p.textContent='No words missed on the original baseline.';host.append(p);}
+    const attempts=['baseline','practice','final','delayed'].flatMap(assessmentRecords);
+    renderProgressWordChart(attempts);
   }
   let progressNextAction={kind:'recognition-baseline'};
   function recognitionState(){
@@ -6120,35 +6146,7 @@ function awlChoicePreview(group,format,options={}){
         (a?'Repeat mastery':'Start mastery');
     }
     renderWritingTracking();
-    renderProgressLessonChart(independent);
-    const writingHistory=el('progressHistory');writingHistory.replaceChildren();
-    const writingRows=data.writing.slice(-16).reverse();
-    if(!writingRows.length)writingHistory.textContent='No sentence-writing checks yet.';
-    else{
-      const table=document.createElement('table');table.className='lp-history';
-      table.innerHTML='<thead><tr><th>Date</th><th>Writing task</th><th>Task checks</th><th>Input assistance</th></tr></thead>';
-      const tbody=document.createElement('tbody');
-      writingRows.forEach(w=>{const tr=document.createElement('tr');
-        [dateOnly(w.date),w.task||'Sentence writing',`${w.passed}/${w.total}`,w.assisted?'Used':'Not recorded'].forEach(value=>{
-          const td=document.createElement('td');td.textContent=value;tr.append(td);
-        });tbody.append(tr);});table.append(tbody);writingHistory.append(table);
-    }
-    const history=el('progressLessonHistory');history.replaceChildren();
-    const sessions=[...data.sessions].reverse().slice(0,14);
-    if(!sessions.length)history.textContent='No guided lesson attempts yet.';
-    else{
-      const table=document.createElement('table');table.className='lp-history';
-      table.innerHTML='<thead><tr><th>Date</th><th>Lesson</th><th>Correct</th><th>Hints</th></tr></thead>';
-      const tbody=document.createElement('tbody');
-      sessions.forEach(s=>{const tr=document.createElement('tr');
-        [dateOnly(s.date),s.title+(s.review?' (review)':''),`${s.correct}/${s.total}`,String(s.hints||0)].forEach(value=>{
-          const td=document.createElement('td');td.textContent=value;tr.append(td);
-        });tbody.append(tr);});table.append(tbody);history.append(table);
-    }
-    const archived=legacyFidelIds.filter(id=>data.completed[id]);
-    const archiveHost=el('archivedFidelHistory');archiveHost.hidden=!archived.length;
-    if(archived.length)archiveHost.textContent=`Earlier Fidel lessons saved (${archived.length}); they remain in exported progress.`;
-    renderSpellingModeHistory();
+
     updatePathStageView();
   }
   function renderSpellingModeHistory(){
@@ -6456,7 +6454,6 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     const entry={at:now,ruleId,familyId,category,correct:!!correct,unfamiliar:!!unfamiliar,
       delayed:prior.length>0 && ['review','retention','mixed','independent'].includes(category), ...extra};
     state.events.push(entry);
-    if(state.events.length>1500)state.events=state.events.slice(-1500);
     observed(ruleId,familyId);save();renderMetrics();return entry;
   }
   function ruleStats(id){
@@ -6479,10 +6476,14 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     }).sort((a,b)=>b.weight-a.weight);
     return ranked[0]?.r||data.rules[0];
   }
-  function pronunciationHTML(){ return ''; }
+  // Use the exact Latin input-key convention shared by Practice and the scratchpad.
+  function pronunciationHTML(glyph){
+    const key=practiceLatinKeyForGlyph(glyph);
+    return key?`<small class="vt-latin-label" lang="en">${esc(key)}</small>`:'<small class="vt-latin-label vt-latin-unavailable" title="No Latin input key in the current convention" aria-label="No Latin input key in the current convention">—</small>';
+  }
   function pairHTML(a,withLabels=true){
     if(!a)return '';
-    return `<div class="vt-pair"><div><span class="vt-pair-label">Base</span><div class="vt-glyph" lang="am">${esc(a.base)}</div>${pronunciationHTML(a.base)}</div><span class="vt-arrow" aria-hidden="true">→</span><div><span class="vt-pair-label">Related form</span><div class="vt-glyph" lang="am">${esc(a.target)}</div>${pronunciationHTML(a.target)}</div></div></div>`;
+    return `<div class="vt-pair"><div><span class="vt-pair-label">Base</span><div class="vt-glyph" lang="am">${esc(a.base)}</div>${pronunciationHTML(a.base)}</div><span class="vt-arrow" aria-hidden="true">→</span><div><span class="vt-pair-label">Related form</span><div class="vt-glyph" lang="am">${esc(a.target)}</div>${pronunciationHTML(a.target)}</div></div>`;
   }
   function button(label,onClick,cls='vt-button',attrs=''){
     const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;if(attrs)b.setAttribute('aria-label',attrs);b.addEventListener('click',onClick);return b;
@@ -6642,13 +6643,14 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     }
     const ex=lessonV3.watchExamples;
     stageContainer('1 · Watch the shape change', `<p class="vt-helper">Start with the base. Reveal each related form and look for the visible difference. This is a comparison, not a universal rule.</p>
-      <div class="vt-v3-showcase">${ex.map((a,i)=>`<article class="vt-v3-example"><span class="vt-v3-counter">Example ${i+1}</span><div class="vt-v3-big"><div><small>Base</small><span lang="am">${esc(a.base)}</span></div><span class="vt-v3-arrow" aria-hidden="true">→</span><div><small>Related</small><span lang="am" id="v3Target${i}" class="vt-v3-hidden-glyph">?</span></div></div><div id="v3Reading${i}" class="vt-v3-reading" hidden></div><canvas id="v3WatchCanvas${i}" class="vt-diff" width="270" height="165" hidden role="img" aria-label="Visual overlay showing shared strokes in navy, related-form additions in green, base-only strokes in orange"></canvas><button class="vt-button vt-subtle" type="button" data-v3-reveal="${i}">Reveal the change</button></article>`).join('')}</div>
+      <div class="vt-v3-showcase">${ex.map((a,i)=>`<article class="vt-v3-example"><span class="vt-v3-counter">Example ${i+1}</span><div class="vt-v3-big"><div><small>Base</small><span lang="am">${esc(a.base)}</span>${pronunciationHTML(a.base)}</div><span class="vt-v3-arrow" aria-hidden="true">→</span><div><small>Related</small><span lang="am" id="v3Target${i}" class="vt-v3-hidden-glyph">?</span><div id="v3TargetLatin${i}" hidden></div></div></div><div id="v3Reading${i}" class="vt-v3-reading" hidden></div><canvas id="v3WatchCanvas${i}" class="vt-diff" width="270" height="165" hidden role="img" aria-label="Visual overlay showing shared strokes in navy, related-form additions in green, base-only strokes in orange"></canvas><button class="vt-button vt-subtle" type="button" data-v3-reveal="${i}">Reveal the change</button></article>`).join('')}</div>
       <p class="vt-v3-note">You can compare characters by toggling the related form. The color overlay compares the two outlines in the same position. Exact differences vary by font.</p>`);
     const btns=[...el('vtContent').querySelectorAll('[data-v3-reveal]')];
     btns.forEach((b,i)=>b.addEventListener('click',()=>{
       const a=ex[i],target=el('v3Target'+i),canvas=el('v3WatchCanvas'+i),reading=el('v3Reading'+i);
       const open=!b.dataset.open;
       b.dataset.open=open?'1':'';target.textContent=open?a.target:'?';target.classList.toggle('vt-v3-hidden-glyph',!open);
+      const targetLatin=el('v3TargetLatin'+i);targetLatin.hidden=!open;targetLatin.innerHTML=open?pronunciationHTML(a.target):'';
       canvas.hidden=!open;reading.hidden=!open;
       reading.innerHTML=open?'<span class="vt-v3-key shared">Shared</span><span class="vt-v3-key added">Added</span><span class="vt-v3-key original">Base only</span>':'';
       b.textContent=open?'Hide related form':'Reveal the change';
@@ -6687,7 +6689,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     }
     const a=item.a,n=lessonV3.practiceIndex+1,total=lessonV3.practiceQueue.length;
     const example=v3Assignments(rule,rule.examples).find(x=>x.family_id!==a.family_id);
-    stageContainer(`3 · Practice ${n} of ${total}`,`<div class="vt-v3-practice-head"><span class="vt-badge">${item.repeat?'Try this one again':'Practice'}</span><span>${n} / ${total}</span></div><p class="vt-helper">Choose the related form from this family. Inspect the distinguishing feature rather than relying on the character's position.</p><div class="vt-prediction"><span class="vt-pair-label">Starting character</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div><div id="v3PracticeChoices" class="vt-glyph-choices"></div></div>${n<=2?`<details class="vt-v3-hint"><summary>Hint</summary><p>Compare the starting shape with each option. Recall the pattern, and check the whole outline.</p></details>`:''}`);
+    stageContainer(`3 · Practice ${n} of ${total}`,`<div class="vt-v3-practice-head"><span class="vt-badge">${item.repeat?'Try this one again':'Practice'}</span><span>${n} / ${total}</span></div><p class="vt-helper">Choose the related form from this family. Inspect the distinguishing feature rather than relying on the character's position.</p><div class="vt-prediction"><span class="vt-pair-label">Starting character</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div>${pronunciationHTML(a.base)}<div id="v3PracticeChoices" class="vt-glyph-choices"></div></div>${n<=2?`<details class="vt-v3-hint"><summary>Hint</summary><p>Compare the starting shape with each option. Recall the pattern, and check the whole outline.</p></details>`:''}`);
     for(const glyph of choicesFor(a)){
       const b=button(glyph,()=>{
         const correct=glyph===a.target;
@@ -6706,7 +6708,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     const candidates=v3Assignments(rule,[...(rule.guided_practice||[]),...(rule.examples||[])]);
     const a=lessonV3?.watchExamples?.find(x=>candidates.some(y=>y.family_id===x.family_id))||rand(candidates);
     if(!a){stageContainer('Draw','<p>No construction example available.</p>');v3Next('Review →',4);return;}
-    stageContainer('4 · Remember and draw',`<p class="vt-helper">Study the related character, then hide it and draw its shape from memory. Your drawing is not graded by pixel similarity.</p><div class="vt-v3-memory" id="v3Memory"><div class="vt-v3-memory-glyph" lang="am">${esc(a.target)}</div>${pronunciationHTML(a.target)}<button id="v3HideForDraw" type="button" class="vt-button vt-primary">Hide character and draw →</button></div><div id="v3DrawingBox" hidden><div class="vt-construct-layout"><div><span class="vt-pair-label">Starting character</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div><p class="vt-helper">Recall the related shape. The answer is hidden while you draw.</p></div><div><div class="vt-canvas-wrap"><canvas id="v3Guide" class="vt-guide" width="270" height="165" aria-hidden="true"></canvas><canvas id="v3Draw" class="vt-draw" width="270" height="165" aria-label="Draw the remembered Fidel character using finger or mouse"></canvas></div><div class="vt-inline-actions" id="v3DrawActions"></div></div></div><details class="vt-alternative"><summary>Cannot draw? Take a recognition check instead</summary><p>This counts as selection practice, not writing construction.</p><div id="v3AccessibleChoices" class="vt-glyph-choices"></div></details><div id="v3DrawReveal" hidden></div></div>`);
+    stageContainer('4 · Remember and draw',`<p class="vt-helper">Study the related character, then hide it and draw its shape from memory. Your drawing is not graded by pixel similarity.</p><div class="vt-v3-memory" id="v3Memory"><div class="vt-v3-memory-glyph" lang="am">${esc(a.target)}</div>${pronunciationHTML(a.target)}<button id="v3HideForDraw" type="button" class="vt-button vt-primary">Hide character and draw →</button></div><div id="v3DrawingBox" hidden><div class="vt-construct-layout"><div><span class="vt-pair-label">Starting character</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div>${pronunciationHTML(a.base)}<p class="vt-helper">Recall the related shape. The answer is hidden while you draw.</p></div><div><div class="vt-canvas-wrap"><canvas id="v3Guide" class="vt-guide" width="270" height="165" aria-hidden="true"></canvas><canvas id="v3Draw" class="vt-draw" width="270" height="165" aria-label="Draw the remembered Fidel character using finger or mouse"></canvas></div><div class="vt-inline-actions" id="v3DrawActions"></div></div></div><details class="vt-alternative"><summary>Cannot draw? Take a recognition check instead</summary><p>This counts as selection practice, not writing construction.</p><div id="v3AccessibleChoices" class="vt-glyph-choices"></div></details><div id="v3DrawReveal" hidden></div></div>`);
     el('v3HideForDraw').onclick=()=>{
       el('v3Memory').hidden=true;el('v3DrawingBox').hidden=false;
       const canvas=el('v3Draw'),cx=canvas.getContext('2d',{willReadFrequently:true});
@@ -6731,6 +6733,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
           log(rule.id,a.family_id,'construct_choice',ok,{not_drawing:true,guided:false});
           el('v3AccessibleChoices').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===a.target)x.classList.add('right');if(x===b&&!ok)x.classList.add('wrong');});
           setFeedback((ok?'Correct choice. ':'Not quite. ')+`The related character is ${a.target}. This records recognition, not drawing skill.`,ok?'good':'bad');
+          el('v3DrawReveal').hidden=false;el('v3DrawReveal').innerHTML=pairHTML(a);
           v3Next('Independent review →',4);
         },'vt-glyph-option');b.lang='am';el('v3AccessibleChoices').append(b);
       }
@@ -6767,7 +6770,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     }
     const n=lessonV3.reviewIndex+1;
     const fresh=!(state.seen[rule.id]||[]).includes(item.family_id);
-    stageContainer(`${session.quickReview?'Quick Review':'5 · Independent review'} · ${n} of ${total}`,`<p class="vt-helper">Choose the ${rule.form}${({2:'nd',3:'rd'}[rule.form]||'th')}-order character.</p><div class="vt-prediction"><span class="vt-pair-label">Starting character</span><div class="vt-glyph large" lang="am">${esc(item.base)}</div><div id="v3ReviewChoices" class="vt-glyph-choices"></div></div>`);
+    stageContainer(`${session.quickReview?'Quick Review':'5 · Independent review'} · ${n} of ${total}`,`<p class="vt-helper">Choose the ${rule.form}${({2:'nd',3:'rd'}[rule.form]||'th')}-order character.</p><div class="vt-prediction"><span class="vt-pair-label">Starting character</span><div class="vt-glyph large" lang="am">${esc(item.base)}</div>${pronunciationHTML(item.base)}<div id="v3ReviewChoices" class="vt-glyph-choices"></div></div>`);
     for(const glyph of choicesFor(item)){
       const b=button(glyph,()=>{
         const ok=glyph===item.target;if(ok)lessonV3.reviewCorrect++;
@@ -6804,7 +6807,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     const prompt=guided?`Study the base. Compare the outlines described by <strong>${esc(rule.title)}</strong>. Which is the related glyph for this family?`:
       rule.generalizable?`No preview this time. Choose the related character by comparing the shapes.`:
       `Look carefully at this family's shape and choose the matching form.`;
-    stageContainer(title,`<div class="vt-prediction"><span class="vt-pair-label">Base family</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div><div class="vt-question">${prompt}</div><div id="vtPredictChoices" class="vt-glyph-choices"></div></div>`);
+    stageContainer(title,`<div class="vt-prediction"><span class="vt-pair-label">Base family</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div>${pronunciationHTML(a.base)}<div class="vt-question">${prompt}</div><div id="vtPredictChoices" class="vt-glyph-choices"></div></div>`);
     for(const glyph of choicesFor(a)){const b=button(glyph,()=>{
       const right=glyph===a.target;
       log(rule.id,a.family_id,category,right,{guided,unfamiliar:rule.generalizable&&!guided&&!wasKnown});
@@ -6833,7 +6836,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     if(!a){stageContainer('Insufficient data','<p>Another inspected family is required to run construction practice.</p>');return;}
     const guided=!independent;
     stageContainer('Construct · Draw the transformed character',
-     `<div class="vt-construct-layout"><div><span class="vt-pair-label">Base</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div><p class="vt-helper">${esc(rule.title)}. ${guided?'Trace the pale guide with your finger, mouse or pen.':'Draw without a tracing guide.'}</p></div><div><div class="vt-canvas-wrap"><canvas id="vtGuide" class="vt-guide" width="270" height="165" aria-hidden="true"></canvas><canvas id="vtDraw" class="vt-draw" width="270" height="165" role="img" aria-label="Drawing area for reconstructing a transformed Fidel character using mouse or touch"></canvas></div><div class="vt-inline-actions" id="vtDrawActions"></div></div></div><details class="vt-alternative"><summary>Can't draw? Use the accessible character assembly option</summary><p>Choose the matching Fidel character.</p><div id="vtAssemblyChoices" class="vt-glyph-choices"></div></details>`);
+     `<div class="vt-construct-layout"><div><span class="vt-pair-label">Base</span><div class="vt-glyph large" lang="am">${esc(a.base)}</div>${pronunciationHTML(a.base)}<p class="vt-helper">${esc(rule.title)}. ${guided?'Trace the pale guide with your finger, mouse or pen.':'Draw without a tracing guide.'}</p></div><div><div class="vt-canvas-wrap"><canvas id="vtGuide" class="vt-guide" width="270" height="165" aria-hidden="true"></canvas><canvas id="vtDraw" class="vt-draw" width="270" height="165" role="img" aria-label="Drawing area for reconstructing a transformed Fidel character using mouse or touch"></canvas></div><div class="vt-inline-actions" id="vtDrawActions"></div></div></div><details class="vt-alternative"><summary>Can't draw? Use the accessible character assembly option</summary><p>Choose the matching Fidel character.</p><div id="vtAssemblyChoices" class="vt-glyph-choices"></div></details>`);
     const guide=el('vtGuide'),canvas=el('vtDraw'),cx=guide.getContext('2d');
     cx.clearRect(0,0,270,165);if(guided){paintGlyph(cx,a.target,'#d5cfbf');}
     const ink=canvas.getContext('2d',{willReadFrequently:true});ink.clearRect(0,0,270,165);
@@ -6988,6 +6991,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
       const r=session.results[session.index];const last=r.assistedAttempts?.at(-1);
       showRecognitionSelection(last?.selected||r.selected);$('rcCommit').hidden=true;$('rcHint').hidden=true;
       $('rcRetry').hidden=!guidedRecognition()||!!(last?.correct||r.correct);
+      appendPracticeTransliteration(session.questions[session.index]);
     }
     $('rcQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});
     return true;
@@ -7022,7 +7026,6 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
   }
   function commitTrial(trial){
     state.trials.push(trial);
-    if(state.trials.length>4000)state.trials=state.trials.slice(-4000);
     if(!trial.correct&&!trial.skipped){const key=trial.target+'|'+trial.selected;state.confusions[key]=(state.confusions[key]||0)+1;}
     updateCard(trial);
   }
@@ -7104,6 +7107,11 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     renderQuestion();saveDraft();$('rcQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   function guidedRecognition(){return ['practice','practice-check','family-practice','review'].includes(session?.kind);}
+  function appendPracticeTransliteration(item){
+    if(!['practice','practice-check','family-practice'].includes(session?.kind)||!item)return;
+    const key=practiceLatinKeyForGlyph(item.target);
+    if(key)$('rcFeedback').append(getNode('div','rc-practice-latin',`Correct character: ${item.target} · ${key}`));
+  }
   function showRecognitionSelection(glyph){
     const item=session.questions[session.index],word=$('rcPrompt').querySelector('.rc-word-gap');
     if(word){word.replaceChildren();const parts=item.blank.split('＿');word.append(document.createTextNode(parts[0]));const fill=getNode('span','awl-gap-selected',glyph&&glyph!=='__SKIP__'?glyph:'＿');word.append(fill,document.createTextNode(parts.slice(1).join('＿')));}
@@ -7169,6 +7177,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
         compare.append(getNode('span','',`Target: ${item.target}`),getNode('span','',`Selected: ${glyph}`));
         $('rcFeedback').append(compare);
       }
+      appendPracticeTransliteration(item);
     }
     $('rcSkip').hidden=true;
     $('rcRetry').hidden=!guidedRecognition()||result.correct;
@@ -7188,7 +7197,7 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
     const practiceMetrics=isPractice?{unassistedFirstCorrect:records.filter(r=>r.correct&&!r.hintUsed).length,hintedFirstCorrect:records.filter(r=>r.correct&&r.hintUsed).length,hintedFirstAttempts:records.filter(r=>r.hintUsed).length,correctedAfterFeedback:records.filter(r=>!r.correct&&r.correctedAfterFeedback).length,total:records.length}:null;
     const saved={kind,...(isPractice?{practiceMetrics,practiceMode:'unified'}:{}),startedAt:session.startedAt,finishedAt:iso(),audioUsed:Boolean(session.audioUsed),itemSet:session.questions.some(q=>q.id.startsWith('matched-v3:'))?'matched-context-v3':kind==='mastery-repeat'?'alternate-context-repeat-v3':['mastery','delayed'].includes(kind)?MASTERY_V2_ID:kind==='practice-check'?'expanded-practice-v2':kind==='practice'?'adaptive-practice-v3':kind==='family-practice'?'family-practice-v1':kind==='review'?'scheduled-review-v1':'original-baseline-v1',...summary,skipped:records.filter(r=>r.skipped).length,interveningPractice:kind==='delayed'?state.sessions.filter(s=>['practice','practice-check','review'].includes(s.kind)&&Date.parse(s.finishedAt)>Date.parse(state.assessments.mastery?.finishedAt||'')).length:undefined,records};
     if(['baseline','baseline-retake','final','mastery','mastery-repeat','delayed','transfer'].includes(kind))records.forEach(commitTrial);
-    state.sessions.push(saved);if(state.sessions.length>120)state.sessions=state.sessions.slice(-120);
+    state.sessions.push(saved);
     if(['baseline','final','mastery','delayed','transfer'].includes(kind)&&!state.assessments[kind])state.assessments[kind]=saved;
     safeStore();session=null;clearDraft(kind);
     $('rcQuiz').hidden=true;$('rcResult').hidden=false;
@@ -7233,156 +7242,12 @@ window.AWL_RECOGNITION_CURRICULUM={"metadata":{"version":"3.0.0","purpose":"Amha
   // Graphic reflects saved recognition attempts, including older records.
   // Categories stay visually distinct; different item sets are not equivalent tests.
   function renderRecognitionHistoryChart(attempts){
-    const host=$('rcHistoryChart');
-    if(!host)return;
-    host.replaceChildren();
-    const eligible=attempts.filter(a=>a && a.all && a.all.total>0 && a.finishedAt &&
-      Number.isFinite(Number(a.all.correct)) && !Number.isNaN(Date.parse(a.finishedAt)));
-    if(!eligible.length){
-      host.append(getNode('p','awl-track-note','Your assessment scores will appear here.'));
-      return;
-    }
-    const types={
-      baseline:{label:'Baseline',color:'#2563eb'},
-      'baseline-retake':{label:'Practice',color:'#f59e0b'},
-      'practice-check':{label:'Practice',color:'#f59e0b'},
-      mastery:{label:'Mastery',color:'#059669'},
-      'mastery-repeat':{label:'Retake',color:'#10b981'},
-      final:{label:'Earlier final',color:'#0891b2'},
-      delayed:{label:'Retention',color:'#8b5cf6'}
-    };
-    const records=eligible.map(a=>({
-      kind:a.kind,
-      label:(types[a.kind]||{label:'Check'}).label,
-      color:(types[a.kind]||{color:'#64748b'}).color,
-      percent:Math.max(0,Math.min(100,Math.round(100*a.all.correct/a.all.total))),
-      raw:`${a.all.correct}/${a.all.total}`,
-      date:new Date(a.finishedAt).toLocaleDateString(undefined,{month:'numeric',day:'numeric'}),
-      fullDate:new Date(a.finishedAt).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}),
-      audioUsed:Boolean(a.audioUsed)
-    }));
-    const base=records.find(x=>x.kind==='baseline');
-    const mastery=records.find(x=>x.kind==='mastery');
-    if(base&&mastery){
-      const gain=mastery.percent-base.percent;
-      const summary=getNode('div','awl-history-summary');
-      summary.append(getNode('strong','awl-history-gain',`${gain>0?'+':''}${gain} pp from baseline to mastery`));
-      if(base.audioUsed||mastery.audioUsed)summary.append(getNode('span','awl-history-subtle','Audio-assisted result included'));
-      host.append(summary);
-    }
-    const plot=getNode('div','awl-history-plot');
-    plot.tabIndex=0;
-    plot.setAttribute('aria-label','Assessment score chart; scroll horizontally for more attempts');
-    const ns='http://www.w3.org/2000/svg';
-    const svg=document.createElementNS(ns,'svg');
-    const mobileChart=window.matchMedia && window.matchMedia('(max-width:760px)').matches;
-    const visibleWidth=Math.round(host.getBoundingClientRect().width||0);
-    const width=mobileChart?Math.max(325,records.length*100+25):Math.max(530,visibleWidth-12,records.length*108+105),height=345;
-    svg.setAttribute('width',String(width));
-    svg.setAttribute('height',String(height));
-    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-    svg.setAttribute('role','img');
-    const title=document.createElementNS(ns,'title');title.textContent='Recognition assessment score history';svg.append(title);
-    const desc=document.createElementNS(ns,'desc');
-    desc.textContent=records.map(r=>`${r.fullDate}: ${r.label}, ${r.percent}%${r.audioUsed?', audio-assisted':''}`).join('. ');
-    svg.append(desc);
-    const make=(tag,attrs,textValue)=>{
-      const e=document.createElementNS(ns,tag);
-      Object.entries(attrs||{}).forEach(([key,value])=>e.setAttribute(key,String(value)));
-      if(textValue!==undefined)e.textContent=textValue;
-      svg.append(e);return e;
-    };
-    const xmin=58,xmax=width-42,top=58,bottom=256;
-    const y=p=>bottom-(p/100)*(bottom-top);
-    const x=i=>records.length===1?(xmin+xmax)/2:xmin+(xmax-xmin)*i/(records.length-1);
-    for(const tick of [0,25,50,75,100]){
-      make('line',{x1:xmin,y1:y(tick),x2:xmax,y2:y(tick),class:'awl-chart-grid'});
-      make('text',{x:3,y:y(tick)+4,class:'awl-chart-axis'},`${tick}%`);
-    }
-    if(records.length>1){
-      const defs=document.createElementNS(ns,'defs');
-      const grad=document.createElementNS(ns,'linearGradient');
-      grad.setAttribute('id','awl-score-area-gradient');grad.setAttribute('x1','0');grad.setAttribute('y1','0');grad.setAttribute('x2','0');grad.setAttribute('y2','1');
-      [['0%','#93c5fd','0.33'],['100%','#dbeafe','0.04']].forEach(([offset,color,opacity])=>{
-        const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);stop.setAttribute('stop-opacity',opacity);grad.append(stop);
-      });
-      defs.append(grad);svg.append(defs);
-      make('polygon',{points:`${x(0)},${bottom} `+records.map((r,i)=>`${x(i)},${y(r.percent)}`).join(' ')+` ${x(records.length-1)},${bottom}`,fill:'url(#awl-score-area-gradient)'});
-      records.slice(1).forEach((r,i)=>{
-        make('line',{x1:x(i),y1:y(records[i].percent),x2:x(i+1),y2:y(r.percent),stroke:r.color,'stroke-width':'5','stroke-linecap':'round',opacity:'.82'});
-      });
-    }
-    records.forEach((r,i)=>{
-      const xx=x(i), yy=y(r.percent);
-      const group=make('g',{});
-      const hint=document.createElementNS(ns,'title');
-      hint.textContent=`${r.fullDate} · ${r.label} · ${r.percent}% (${r.raw})${r.audioUsed?' · audio-assisted':''}`;
-      group.append(hint);
-      const halo=document.createElementNS(ns,'circle');
-      for(const [k,v] of Object.entries({cx:xx,cy:yy,r:16,fill:r.color,opacity:'.13'}))halo.setAttribute(k,String(v));
-      group.append(halo);
-      const dot=document.createElementNS(ns,'circle');
-      for(const [k,v] of Object.entries({cx:xx,cy:yy,r:r.kind==='baseline'||r.kind==='mastery'?10:8.5,fill:r.color,class:'awl-chart-marker'}))dot.setAttribute(k,String(v));
-      group.append(dot);
-      const badgeY=Math.max(12,yy-45);
-      const scoreBg=document.createElementNS(ns,'rect');
-      for(const [k,v] of Object.entries({x:xx-30,y:badgeY,width:60,height:29,rx:14.5,fill:r.color}))scoreBg.setAttribute(k,String(v));
-      group.append(scoreBg);
-      const score=document.createElementNS(ns,'text');
-      for(const [k,v] of Object.entries({x:xx,y:badgeY+20,'text-anchor':'middle',class:'awl-chart-score'}))score.setAttribute(k,String(v));
-      score.textContent=r.percent+'%';group.append(score);
-      const label=document.createElementNS(ns,'text');
-      for(const [k,v] of Object.entries({x:xx,y:299,'text-anchor':'middle',class:'awl-chart-type'}))label.setAttribute(k,String(v));
-      label.textContent=r.label;group.append(label);
-      const date=document.createElementNS(ns,'text');
-      for(const [k,v] of Object.entries({x:xx,y:321,'text-anchor':'middle',class:'awl-chart-date'}))date.setAttribute(k,String(v));
-      date.textContent=r.date;group.append(date);
-    });
-    plot.append(svg);host.append(plot);
-    const legend=getNode('div','awl-chart-legend');
-    const unique=new Set();
-    for(const r of records){
-      if(unique.has(r.label))continue;
-      unique.add(r.label);
-      const item=getNode('span','awl-chart-legend-item');
-      const dot=getNode('span','awl-chart-legend-dot');dot.style.backgroundColor=r.color;
-      item.append(dot,document.createTextNode(r.label));legend.append(item);
-    }
-    host.append(legend);
-    if(records.length>4||records.some(r=>['final','baseline-retake','practice-check','mastery-repeat'].includes(r.kind))){
-      host.append(getNode('p','awl-chart-note','Practice and older checks may use different questions.'));
-    }
+    const kinds={baseline:'baseline','baseline-retake':'baseline',practice:'practice','practice-check':'practice',mastery:'mastery','mastery-repeat':'mastery',final:'mastery',delayed:'retention'};
+    window.AWLRenderAttemptChart?.($('rcHistoryChart'),attempts.map(a=>({category:kinds[a.kind],date:a.finishedAt,correct:a.all?.correct,total:a.all?.total,audioUsed:a.audioUsed})),'Recognition');
   }
   function renderAssessmentTracking(){
-    const attempts=assessmentAttempts(),baseline=state.assessments.baseline;
-    const formalCount=[state.assessments.baseline,state.assessments.mastery,state.assessments.delayed].filter(Boolean).length;
-    $('rcHistoryCount').textContent=`${formalCount}/3 checks`;
-    const practice=state.sessions.filter(a=>['practice','practice-check','review','baseline-retake'].includes(a.kind)&&a.all&&a.finishedAt);
-    const mastery=state.assessments.mastery,priorFinal=state.assessments.final,firstPost=mastery;
-    const repeats=attempts.filter(a=>a.kind==='mastery-repeat');
-    const summary=$('rcTrackSummary');summary.replaceChildren();
-    const cards=[['Original baseline',baseline?fmtPct(baseline.all.correct,baseline.all.total):'—'],
-      ['First mastery',firstPost?fmtPct(firstPost.all.correct,firstPost.all.total):'—'],
-      ...(priorFinal?[['Earlier final (legacy)',fmtPct(priorFinal.all.correct,priorFinal.all.total)]]:[]),
-      ['Practice sessions',String(practice.length)],['Mastery repeats',String(repeats.length)]];
-    if(baseline&&firstPost){const delta=Math.round(firstPost.all.correct/firstPost.all.total*100-baseline.all.correct/baseline.all.total*100);cards.push([baseline.audioUsed||firstPost.audioUsed?'Before vs after · audio involved':'Before vs after',(delta>=0?'+':'')+delta+' pp']);}
-    cards.forEach(([name,value])=>{const card=getNode('div','awl-metric');card.append(getNode('span','',name),getNode('strong','',value));summary.append(card);});
-    const bars=$('rcTrackBars');bars.replaceChildren();
-    const history=[];let pnum=0,mnum=0;
-    for(const a of attempts){
-      const name=a.kind==='baseline'?'Baseline':a.kind==='baseline-retake'?`Earlier practice ${++pnum}`:
-        a.kind==='practice-check'?`Practice ${++pnum}`:a.kind==='final'?'Earlier final (legacy)':
-        a.kind==='mastery'?'Mastery':a.kind==='mastery-repeat'?`Mastery repeat ${++mnum}`:'Retention';
-      const nameWithAudio=a.audioUsed?name+' · with audio':name;
-      const rate=Math.round(100*a.all.correct/a.all.total);
-      const line=getNode('div','awl-track-row');line.append(getNode('span','awl-track-label',nameWithAudio));
-      const rail=getNode('div','awl-track-rail');rail.setAttribute('aria-label',`${name}: ${rate}%`);
-      const fill=getNode('div','awl-track-fill');fill.style.width=rate+'%';rail.append(fill);line.append(rail,getNode('strong','',rate+'%'));bars.append(line);
-      history.push([new Date(a.finishedAt).toLocaleDateString(),nameWithAudio,`${a.all.correct}/${a.all.total}`,String((a.records||[]).filter(r=>!r.correct).length)]);
-    }
-    renderRecognitionHistoryChart([state.assessments.baseline,state.assessments.mastery,state.assessments.delayed].filter(Boolean));
-    const detailedHistory=$('rcAssessmentHistory');if(detailedHistory)trackingTable(detailedHistory,['Date','Assessment','Score','Missed'],history);
-
+    const attempts=[...assessmentAttempts(),...state.sessions.filter(a=>a.kind==='practice')];
+    renderRecognitionHistoryChart(attempts);
   }
   function renderMetrics(){
     const a=state.assessments;
@@ -7940,7 +7805,7 @@ function renderResponses(key){
 }
 
 function bind(){
-  markSubhead();bindVisual();insertHeatmap();addAssessmentReview();
+  markSubhead();bindVisual();
   document.querySelectorAll('[data-learning-route]').forEach(b=>b.addEventListener('click',()=>{
     requestAnimationFrame(()=>{
       renderPaths();
@@ -8099,7 +7964,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(!v || typeof v!=='object' || Array.isArray(v))return;
     for(const key of ALL_PROGRESS_KEYS) {
       const raw = v[key];
-      if (typeof raw!=='string' || raw.length > 1600000 || safeParse(raw)===null) continue;
+      if (typeof raw!=='string' || safeParse(raw)===null) continue;
       storageSet(key,raw);
     }
   }
